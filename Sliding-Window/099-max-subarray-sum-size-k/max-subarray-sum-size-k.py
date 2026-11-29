@@ -1,21 +1,25 @@
+# def max_subarray_sum_size_k(nums, k):
+#   #Brute force - all subarray sums
+
+#   max_sum = float("-inf")
+
+#   for i in range(len(nums)-k +1):
+#     curr = sum(nums[i:i+k])
+
+#     if curr > max_sum:
+#       max_sum = curr
+
+#   return max_sum
+
 def max_subarray_sum_size_k(nums, k):
-  curr_sum = sum(nums[0:k])
-  max_sum = curr_sum
-
-  #Brute force timeout
-  # for i in range(len(nums)-k+1):
-  #   if max_sum < sum(nums[i:i+k]):
-  #     max_sum = sum(nums[i:i+k])
-
-  # return max_sum
+  curr = sum(nums[0:k])
+  max_sum = curr
 
   for i in range(len(nums)-k):
-    curr_sum -= nums[i] 
-    curr_sum += nums[i+k]
-    if curr_sum > max_sum:
-      max_sum = curr_sum
+    curr-=nums[i]
+    curr+=nums[i+k]
+
+    if curr > max_sum:
+      max_sum = curr
 
   return max_sum
-  
-
-  
