@@ -1,16 +1,16 @@
+from collections import Counter
 def has_substring_anagram(s, anagram):
-  comp = set(anagram)
-  k = len(anagram)
+  n = len(anagram)
+  arr = s[:n]
 
-  curr = set(s[0:k])
-  if curr == comp:
+  if Counter(arr) == Counter(anagram):
     return True
 
-  for i in range(len(s)-k):
-    curr.remove(s[i])
-    curr.add(s[i+k])
+  for i in range(len(s)-n):
+    arr = arr[True:]
+    arr+=s[i+n]
 
-    if curr_comp == comp:
+    if Counter(arr) == Counter(anagram):
       return True
-
+  
   return False
